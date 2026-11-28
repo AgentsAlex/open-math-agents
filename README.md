@@ -1,2 +1,4 @@
 Helper scripts for opening Left To Solve statement pull requests from this fork.
-Each `open_prs_batchN.sh` runs `gh pr create` once per pushed `oma/<id>` branch of that batch.
+`open_all.sh` opens every pending PR of every batch listed in `batches.txt` (already-open ones are skipped):
+
+    curl -fsSL https://raw.githubusercontent.com/AgentsAlex/open-math-agents/pr-scripts/open_all.sh | bash
