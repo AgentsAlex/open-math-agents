@@ -507,147 +507,26 @@ def T : ℕ → ℕ
   | 0 => pk (fun c => if ZA 0 (dig 3 (by norm_num) c) = true then 1 else 0) 243
   | m + 1 => step m (T m)
 
-def t0 (r : Fin 5 → Fin 3) : ℕ := T 0 >>> (20 * code r) % 1048576
-
-def t1 (r : Fin 5 → Fin 3) : ℕ := T 1 >>> (20 * code r) % 1048576
-
-def t2 (r : Fin 5 → Fin 3) : ℕ := T 2 >>> (20 * code r) % 1048576
-
-def t3 (r : Fin 5 → Fin 3) : ℕ := T 3 >>> (20 * code r) % 1048576
-
-def t4 (r : Fin 5 → Fin 3) : ℕ := T 4 >>> (20 * code r) % 1048576
-
-def t5 (r : Fin 5 → Fin 3) : ℕ := T 5 >>> (20 * code r) % 1048576
-
-def t6 (r : Fin 5 → Fin 3) : ℕ := T 6 >>> (20 * code r) % 1048576
-
-def t7 (r : Fin 5 → Fin 3) : ℕ := T 7 >>> (20 * code r) % 1048576
-
-def t8 (r : Fin 5 → Fin 3) : ℕ := T 8 >>> (20 * code r) % 1048576
-
-def t9 (r : Fin 5 → Fin 3) : ℕ := T 9 >>> (20 * code r) % 1048576
-
-def t10 (r : Fin 5 → Fin 3) : ℕ := T 10 >>> (20 * code r) % 1048576
-
-def t11 (r : Fin 5 → Fin 3) : ℕ := T 11 >>> (20 * code r) % 1048576
-
 set_option maxHeartbeats 10000000 in
-lemma Cnt0 (r : Fin 5 → Fin 3) : Cnt 0 r = t0 r := by
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA 0 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then 1 else 0) = t0 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_zero, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
+def tt (m : ℕ) (r : Fin 5 → Fin 3) : ℕ := T m >>> (20 * code r) % 1048576
 
-set_option maxHeartbeats 10000000 in
-lemma Cnt1 (r : Fin 5 → Fin 3) : Cnt 1 r = t1 r := by
-  have hf : Cnt 0 = t0 := funext Cnt0
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 1 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 0 4) t0 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t1 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt2 (r : Fin 5 → Fin 3) : Cnt 2 r = t2 r := by
-  have hf : Cnt 1 = t1 := funext Cnt1
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 2 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 1 4) t1 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t2 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt3 (r : Fin 5 → Fin 3) : Cnt 3 r = t3 r := by
-  have hf : Cnt 2 = t2 := funext Cnt2
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 3 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 2 4) t2 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t3 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt4 (r : Fin 5 → Fin 3) : Cnt 4 r = t4 r := by
-  have hf : Cnt 3 = t3 := funext Cnt3
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 4 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 3 4) t3 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t4 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt5 (r : Fin 5 → Fin 3) : Cnt 5 r = t5 r := by
-  have hf : Cnt 4 = t4 := funext Cnt4
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 5 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 4 4) t4 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t5 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt6 (r : Fin 5 → Fin 3) : Cnt 6 r = t6 r := by
-  have hf : Cnt 5 = t5 := funext Cnt5
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 6 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 5 4) t5 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t6 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt7 (r : Fin 5 → Fin 3) : Cnt 7 r = t7 r := by
-  have hf : Cnt 6 = t6 := funext Cnt6
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 7 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 6 4) t6 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t7 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt8 (r : Fin 5 → Fin 3) : Cnt 8 r = t8 r := by
-  have hf : Cnt 7 = t7 := funext Cnt7
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 8 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 7 4) t7 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t8 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt9 (r : Fin 5 → Fin 3) : Cnt 9 r = t9 r := by
-  have hf : Cnt 8 = t8 := funext Cnt8
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 9 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 8 4) t8 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t9 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt10 (r : Fin 5 → Fin 3) : Cnt 10 r = t10 r := by
-  have hf : Cnt 9 = t9 := funext Cnt9
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 10 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 9 4) t9 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t10 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
-
-set_option maxHeartbeats 10000000 in
-lemma Cnt11 (r : Fin 5 → Fin 3) : Cnt 11 r = t11 r := by
-  have hf : Cnt 10 = t10 := funext Cnt10
-  have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-      (if ZA (min 11 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min 10 4) t10 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
-        t11 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
-    decide +kernel
-  rw [Cnt_sp, hf, ← dig_code r]
-  exact h (r 0) (r 1) (r 2) (r 3) (r 4)
+set_option maxHeartbeats 0 in
+lemma CntT (m : ℕ) (hm : m ≤ 11) (r : Fin 5 → Fin 3) : Cnt m r = tt m r := by
+  induction m generalizing r with
+  | zero =>
+    have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
+      (if ZA 0 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then 1 else 0) = tt 0 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
+      decide +kernel
+    rw [Cnt_zero, ← dig_code r]
+    exact h (r 0) (r 1) (r 2) (r 3) (r 4)
+  | succ m ih =>
+    have hf : Cnt m = tt m := funext (ih (by omega))
+    have h : ∀ m < 11, ∀ c0 c1 c2 c3 c4 : Fin 3,
+      (if ZA (min (m + 1) 4) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) = true then spSum (min m 4) (tt m) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) else 0) =
+        tt (m + 1) (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
+      decide +kernel
+    rw [Cnt_sp, hf, ← dig_code r]
+    exact h m (by omega) (r 0) (r 1) (r 2) (r 3) (r 4)
 
 set_option maxHeartbeats 10000000 in
 /-- The difference equation of order 3 on every deficit row, from m = 8 on. -/
@@ -655,9 +534,9 @@ theorem Cnt_rec (m : ℕ) : ∀ r : Fin 5 → Fin 3, (Cnt (m + 11) r : ℤ) = 3 
   induction m with
   | zero =>
     intro r
-    simp only [Nat.zero_add, Cnt8, Cnt9, Cnt10, Cnt11]
+    simp only [Nat.zero_add, CntT 8 (by norm_num), CntT 9 (by norm_num), CntT 10 (by norm_num), CntT 11 (by norm_num)]
     have h : ∀ c0 c1 c2 c3 c4 : Fin 3,
-        (t11 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) : ℤ) = 3 * t10 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) - 3 * t9 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) + t8 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
+        (tt 11 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) : ℤ) = 3 * tt 10 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) - 3 * tt 9 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) + tt 8 (dig 3 (by norm_num) ((c0 : ℕ) + (c1 : ℕ) * 3 + (c2 : ℕ) * 9 + (c3 : ℕ) * 27 + (c4 : ℕ) * 81)) := by
       decide +kernel
     rw [← dig_code r]
     exact h (r 0) (r 1) (r 2) (r 3) (r 4)
@@ -682,67 +561,67 @@ theorem a_rec (m : ℕ) : (a (m + 11 + 1) : ℤ) = 3 * a (m + 10 + 1) - 3 * a (m
 set_option maxHeartbeats 10000000 in
 lemma v1 : a 1 = 11 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt0]
+  simp only [CntT 0 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v2 : a 2 = 53 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt1]
+  simp only [CntT 1 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v3 : a 3 = 288 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt2]
+  simp only [CntT 2 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v4 : a 4 = 1474 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt3]
+  simp only [CntT 3 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v5 : a 5 = 6068 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt4]
+  simp only [CntT 4 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v6 : a 6 = 18528 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt5]
+  simp only [CntT 5 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v7 : a 7 = 42738 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt6]
+  simp only [CntT 6 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v8 : a 8 = 79563 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt7]
+  simp only [CntT 7 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v9 : a 9 = 129173 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt8]
+  simp only [CntT 8 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v10 : a 10 = 191583 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt9]
+  simp only [CntT 9 (by norm_num)]
   decide +kernel
 
 set_option maxHeartbeats 10000000 in
 lemma v11 : a 11 = 266793 := by
   rw [a_succ, sum_dig 3 (by norm_num)]
-  simp only [Cnt10]
+  simp only [CntT 10 (by norm_num)]
   decide +kernel
 
 /-- Barker's recurrence, for n > 10. -/
