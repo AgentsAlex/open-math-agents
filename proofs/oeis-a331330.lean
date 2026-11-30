@@ -1,7 +1,7 @@
 import OMAStatements.S_oeis_a331330
 
 -- Problem: oeis-a331330 (statement written in this run, statements/oeis-a331330.lean)
--- Credit: @julianibarz
+-- Credit: the setup is from the previous proof.
 
 
 namespace OMA.S_oeis_a331330
@@ -473,6 +473,13 @@ end OMA.S_oeis_a331330
 
 namespace OMA.S_oeis_a331330
 
+/-- A lower bound for `exp x` from the degree-20 Taylor polynomial. -/
+lemma ecert {x c : ℝ} (hx : |x| ≤ 1)
+    (h : c ≤ ∑ i ∈ Finset.range 20, x ^ i / (Nat.factorial i : ℝ) -
+      |x| ^ 20 * ((Nat.succ 20 : ℕ) / ((Nat.factorial 20 : ℕ) * (20 : ℕ)) : ℝ)) : c ≤ Real.exp x := by
+  have := (abs_sub_le_iff.mp (Real.exp_bound hx (n := 20) (by norm_num))).2
+  linarith
+
 lemma exp_cert_0 : (112533 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 62500 : ℝ)) := by
   have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 2000000 : ℝ))
     (by norm_num) (n := 20) (by norm_num))).2
@@ -538,173 +545,77 @@ lemma exp_cert_4 : (91969768323 / 250000000000 : ℝ) ≤ Real.exp (-(1000001 / 
       congr 1
       norm_num
 
-lemma exp_cert_5 : (606530356447 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 2000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (606530356447379 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (606530356447 / 1000000000000 : ℝ) ≤ (606530356447379 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_5 : (606530356447 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_6 : (778800588371 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 4000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (778800588371233 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (778800588371 / 1000000000000 : ℝ) ≤ (778800588371233 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_6 : (778800588371 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_7 : (55156049517 / 62500000000 : ℝ) ≤ Real.exp (-(1000001 / 8000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 8000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (882496792272489 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 8000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (55156049517 / 62500000000 : ℝ) ≤ (882496792272489 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_7 : (55156049517 / 62500000000 : ℝ) ≤ Real.exp (-(1000001 / 8000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_8 : (9394130041 / 10000000000 : ℝ) ≤ Real.exp (-(1000001 / 16000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 16000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (939413004100161 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 16000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (9394130041 / 10000000000 : ℝ) ≤ (939413004100161 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_8 : (9394130041 / 10000000000 : ℝ) ≤ Real.exp (-(1000001 / 16000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_9 : (969233204187 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 32000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (193846640837561 / 200000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (969233204187 / 1000000000000 : ℝ) ≤ (193846640837561 / 200000000000000 : ℝ)) hl
+lemma exp_cert_9 : (969233204187 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_10 : (492248210811 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 64000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 64000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (984496421622651 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 64000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (492248210811 / 500000000000 : ℝ) ≤ (984496421622651 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_10 : (492248210811 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 64000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_11 : (248054482627 / 250000000000 : ℝ) ≤ Real.exp (-(1000001 / 128000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 128000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (49610896525427 / 50000000000000 : ℝ) ≤ Real.exp (-(1000001 / 128000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (248054482627 / 250000000000 : ℝ) ≤ (49610896525427 / 50000000000000 : ℝ)) hl
+lemma exp_cert_11 : (248054482627 / 250000000000 : ℝ) ≤ Real.exp (-(1000001 / 128000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_12 : (996101365579 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 256000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 256000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (124512670697387 / 125000000000000 : ℝ) ≤ Real.exp (-(1000001 / 256000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (996101365579 / 1000000000000 : ℝ) ≤ (124512670697387 / 125000000000000 : ℝ)) hl
+lemma exp_cert_12 : (996101365579 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 256000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_13 : (499024389579 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 512000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 512000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (998048779158161 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 512000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (499024389579 / 500000000000 : ℝ) ≤ (998048779158161 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_13 : (499024389579 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 512000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_14 : (499511956603 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 1024000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 1024000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499511956603183 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 1024000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (499511956603 / 500000000000 : ℝ) ≤ (499511956603183 / 500000000000000 : ℝ)) hl
+lemma exp_cert_14 : (499511956603 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 1024000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_15 : (999511837451 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2048000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 2048000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499755918725923 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2048000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (999511837451 / 1000000000000 : ℝ) ≤ (499755918725923 / 500000000000000 : ℝ)) hl
+lemma exp_cert_15 : (999511837451 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2048000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_16 : (99975588893 / 100000000000 : ℝ) ≤ Real.exp (-(1000001 / 4096000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 4096000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (244081027571 / 244140625000 : ℝ) ≤ Real.exp (-(1000001 / 4096000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (99975588893 / 100000000000 : ℝ) ≤ (244081027571 / 244140625000 : ℝ)) hl
+lemma exp_cert_16 : (99975588893 / 100000000000 : ℝ) ≤ Real.exp (-(1000001 / 4096000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_17 : (199975587403 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 8192000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 8192000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499938968507861 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 8192000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (199975587403 / 200000000000 : ℝ) ≤ (499938968507861 / 500000000000000 : ℝ)) hl
+lemma exp_cert_17 : (199975587403 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 8192000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_18 : (199987793329 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 16384000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 16384000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (39997558665813 / 40000000000000 : ℝ) ≤ Real.exp (-(1000001 / 16384000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (199987793329 / 200000000000 : ℝ) ≤ (39997558665813 / 40000000000000 : ℝ)) hl
+lemma exp_cert_18 : (199987793329 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 16384000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_19 : (999969482857 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32768000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 32768000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499984741428507 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32768000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (999969482857 / 1000000000000 : ℝ) ≤ (499984741428507 / 500000000000000 : ℝ)) hl
+lemma exp_cert_19 : (999969482857 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 32768000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_20 : (15624761583 / 15625000000 : ℝ) ≤ Real.exp (-(1000001 / 65536000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 65536000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (999984741312093 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 65536000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (15624761583 / 15625000000 : ℝ) ≤ (999984741312093 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_20 : (15624761583 / 15625000000 : ℝ) ≤ Real.exp (-(1000001 / 65536000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_21 : (499996185313 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 131072000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 131072000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (999992370626943 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 131072000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (499996185313 / 500000000000 : ℝ) ≤ (999992370626943 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_21 : (499996185313 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 131072000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_22 : (499998092653 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 262144000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 262144000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (199999237061239 / 200000000000000 : ℝ) ≤ Real.exp (-(1000001 / 262144000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (499998092653 / 500000000000 : ℝ) ≤ (199999237061239 / 200000000000000 : ℝ)) hl
+lemma exp_cert_22 : (499998092653 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 262144000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_23 : (999998092651 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 524288000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 524288000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499999046325639 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 524288000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (999998092651 / 1000000000000 : ℝ) ≤ (499999046325639 / 500000000000000 : ℝ)) hl
+lemma exp_cert_23 : (999998092651 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 524288000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_24 : (39999961853 / 40000000000 : ℝ) ≤ Real.exp (-(1000001 / 1048576000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 1048576000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (15624985098831 / 15625000000000 : ℝ) ≤ Real.exp (-(1000001 / 1048576000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (39999961853 / 40000000000 : ℝ) ≤ (15624985098831 / 15625000000000 : ℝ)) hl
+lemma exp_cert_24 : (39999961853 / 40000000000 : ℝ) ≤ Real.exp (-(1000001 / 1048576000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_25 : (499999761581 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 2097152000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 2097152000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499999761581239 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 2097152000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (499999761581 / 500000000000 : ℝ) ≤ (499999761581239 / 500000000000000 : ℝ)) hl
+lemma exp_cert_25 : (499999761581 / 500000000000 : ℝ) ≤ Real.exp (-(1000001 / 2097152000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_26 : (999999761581 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4194304000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 4194304000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (99999976158121 / 100000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4194304000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (999999761581 / 1000000000000 : ℝ) ≤ (99999976158121 / 100000000000000 : ℝ)) hl
+lemma exp_cert_26 : (999999761581 / 1000000000000 : ℝ) ≤ Real.exp (-(1000001 / 4194304000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_27 : (99999988079 / 100000000000 : ℝ) ≤ Real.exp (-(1000001 / 8388608000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 8388608000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (499999940395299 / 500000000000000 : ℝ) ≤ Real.exp (-(1000001 / 8388608000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (99999988079 / 100000000000 : ℝ) ≤ (499999940395299 / 500000000000000 : ℝ)) hl
+lemma exp_cert_27 : (99999988079 / 100000000000 : ℝ) ≤ Real.exp (-(1000001 / 8388608000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
-lemma exp_cert_28 : (199999988079 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 16777216000000 : ℝ)) := by
-  have h := (abs_sub_le_iff.mp (Real.exp_bound (x := -(1000001 / 16777216000000 : ℝ))
-    (by norm_num) (n := 20) (by norm_num))).2
-  norm_num [Finset.sum_range_succ] at h
-  have hl : (999999940395297 / 1000000000000000 : ℝ) ≤ Real.exp (-(1000001 / 16777216000000 : ℝ)) := by linarith
-  exact le_trans (by norm_num : (199999988079 / 200000000000 : ℝ) ≤ (999999940395297 / 1000000000000000 : ℝ)) hl
+lemma exp_cert_28 : (199999988079 / 200000000000 : ℝ) ≤ Real.exp (-(1000001 / 16777216000000 : ℝ)) :=
+  ecert (by norm_num) (by norm_num [Finset.sum_range_succ])
 
 lemma finite_limit_gt_one :
     1 < Real.log 2 * ∑ i ∈ Finset.range 29,
