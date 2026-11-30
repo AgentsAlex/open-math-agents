@@ -61,157 +61,29 @@ theorem prime_of_cert (p a : ℕ) (L : List ℕ) :
     exact hall q hx (by simpa only [Nat.mod_eq_of_lt (power_lt _), Nat.mod_eq_of_lt hp] using hmod)
 
 set_option maxRecDepth 12000 in
-theorem prime4365089 : Nat.Prime 4365089 := by
-  apply prime_of_cert 4365089 12 [2, 2, 2, 2, 2, 7, 13, 1499] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+theorem prime4365089 : Nat.Prime 4365089 := prime_of_cert _ 12 [2, 2, 2, 2, 2, 7, 13, 1499] (by decide) (by norm_num)
 set_option maxRecDepth 12000 in
-theorem prime332873 : Nat.Prime 332873 := by
-  apply prime_of_cert 332873 3 [2, 2, 2, 41609] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+theorem prime332873 : Nat.Prime 332873 := prime_of_cert _ 3 [2, 2, 2, 41609] (by decide) (by norm_num)
 set_option maxRecDepth 12000 in
-theorem prime6657461 : Nat.Prime 6657461 := by
-  apply prime_of_cert 6657461 2 [2, 2, 5, 332873] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime332873
+theorem prime6657461 : Nat.Prime 6657461 := prime_of_cert _ 2 [2, 2, 5, 332873] (by decide) (by simp [prime332873] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime33766642193 : Nat.Prime 33766642193 := by
-  apply prime_of_cert 33766642193 3 [2, 2, 2, 2, 317, 6657461] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime6657461
+theorem prime33766642193 : Nat.Prime 33766642193 := prime_of_cert _ 3 [2, 2, 2, 2, 317, 6657461] (by decide) (by simp [prime6657461] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime38899171806337 : Nat.Prime 38899171806337 := by
-  apply prime_of_cert 38899171806337 5 [2, 2, 2, 2, 2, 2, 2, 3, 3, 33766642193] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime33766642193
+theorem prime38899171806337 : Nat.Prime 38899171806337 := prime_of_cert _ 5 [2, 2, 2, 2, 2, 2, 2, 3, 3, 33766642193] (by decide) (by simp [prime33766642193] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime29416339 : Nat.Prime 29416339 := by
-  apply prime_of_cert 29416339 3 [2, 3, 3, 3, 7, 59, 1319] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+theorem prime29416339 : Nat.Prime 29416339 := prime_of_cert _ 3 [2, 3, 3, 3, 7, 59, 1319] (by decide) (by norm_num)
 set_option maxRecDepth 12000 in
-theorem prime731762088686190817 : Nat.Prime 731762088686190817 := by
-  apply prime_of_cert 731762088686190817 5 [2, 2, 2, 2, 2, 3, 19, 19, 43, 16693, 29416339] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime29416339
+theorem prime731762088686190817 : Nat.Prime 731762088686190817 := prime_of_cert _ 5 [2, 2, 2, 2, 2, 3, 19, 19, 43, 16693, 29416339] (by decide) (by simp [prime29416339] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime54667 : Nat.Prime 54667 := by
-  apply prime_of_cert 54667 2 [2, 3, 3, 3037] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
+theorem prime54667 : Nat.Prime 54667 := prime_of_cert _ 2 [2, 3, 3, 3037] (by decide) (by norm_num)
 set_option maxRecDepth 12000 in
-theorem prime24307900219 : Nat.Prime 24307900219 := by
-  apply prime_of_cert 24307900219 2 [2, 3, 3, 7, 3529, 54667] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime54667
+theorem prime24307900219 : Nat.Prime 24307900219 := prime_of_cert _ 2 [2, 3, 3, 7, 3529, 54667] (by decide) (by simp [prime54667] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime7350952105227791 : Nat.Prime 7350952105227791 := by
-  apply prime_of_cert 7350952105227791 11 [2, 5, 30241, 24307900219] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime24307900219
+theorem prime7350952105227791 : Nat.Prime 7350952105227791 := prime_of_cert _ 11 [2, 5, 30241, 24307900219] (by decide) (by simp [prime24307900219] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime9787278161463437771131 : Nat.Prime 9787278161463437771131 := by
-  apply prime_of_cert 9787278161463437771131 2 [2, 3, 5, 44381, 7350952105227791] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime7350952105227791
+theorem prime9787278161463437771131 : Nat.Prime 9787278161463437771131 := prime_of_cert _ 2 [2, 3, 5, 44381, 7350952105227791] (by decide) (by simp [prime7350952105227791] <;> norm_num)
 set_option maxRecDepth 12000 in
-theorem prime7941317009635833532183463618657 : Nat.Prime 7941317009635833532183463618657 := by
-  apply prime_of_cert 7941317009635833532183463618657 3 [2, 2, 2, 2, 2, 13, 17, 17, 17, 397, 9787278161463437771131] (by decide)
-  intro q hq
-  simp only [List.mem_cons, List.mem_nil_iff, or_false] at hq
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · exact prime9787278161463437771131
+theorem prime7941317009635833532183463618657 : Nat.Prime 7941317009635833532183463618657 := prime_of_cert _ 3 [2, 2, 2, 2, 2, 13, 17, 17, 17, 397, 9787278161463437771131] (by decide) (by simp [prime9787278161463437771131] <;> norm_num)
 open OMA.R_Erdos1052_erdos_1052_R1
 
 theorem component {n p q : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
