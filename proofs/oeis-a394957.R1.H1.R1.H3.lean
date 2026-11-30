@@ -263,206 +263,6 @@ theorem allChk_spec : ∀ k lo, allChk lo k = true →
     · subst hn; exact h.1
     · exact ih (lo + 1) h.2 n (by omega) (by omega)
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk0 : allChk 351 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk1 : allChk 352 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk2 : allChk 353 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk3 : allChk 354 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk4 : allChk 355 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk5 : allChk 356 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk6 : allChk 357 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk7 : allChk 358 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk8 : allChk 359 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk9 : allChk 360 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk10 : allChk 361 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk11 : allChk 362 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk12 : allChk 363 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk13 : allChk 364 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk14 : allChk 365 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk15 : allChk 366 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk16 : allChk 367 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk17 : allChk 368 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk18 : allChk 369 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk19 : allChk 370 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk20 : allChk 371 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk21 : allChk 372 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk22 : allChk 373 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk23 : allChk 374 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk24 : allChk 375 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk25 : allChk 376 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk26 : allChk 377 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk27 : allChk 378 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk28 : allChk 379 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk29 : allChk 380 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk30 : allChk 381 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk31 : allChk 382 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk32 : allChk 383 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk33 : allChk 384 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk34 : allChk 385 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk35 : allChk 386 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk36 : allChk 387 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk37 : allChk 388 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk38 : allChk 389 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk39 : allChk 390 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk40 : allChk 391 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk41 : allChk 392 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk42 : allChk 393 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk43 : allChk 394 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk44 : allChk 395 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk45 : allChk 396 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk46 : allChk 397 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk47 : allChk 398 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk48 : allChk 399 1 = true := by decide +kernel
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem chunk49 : allChk 400 1 = true := by decide +kernel
-
 theorem exc_spec (n : ℕ) (h : n ∈ exList) : n = 6 ∨ n = 7 ∨ n = 19 ∨ n = 52 ∨
     ∃ d : ℕ, 4 ≤ d ∧ (n + 4 = d^2 ∨ n + 3 = d^2 ∨ n + 2 = d^2) := by
   simp only [exList, List.mem_cons, List.not_mem_nil, or_false] at h
@@ -474,106 +274,42 @@ theorem exc_spec (n : ℕ) (h : n ∈ exList) : n = 6 ∨ n = 7 ∨ n = 19 ∨ n
   · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨20, by decide, by decide⟩)))
   · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨20, by decide, by decide⟩)))
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch0 : ∀ c < 10, allChk (351 + (10 * 0 + c)) 1 = true := by
+  intro c hc
+  interval_cases c <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch1 : ∀ c < 10, allChk (351 + (10 * 1 + c)) 1 = true := by
+  intro c hc
+  interval_cases c <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch2 : ∀ c < 10, allChk (351 + (10 * 2 + c)) 1 = true := by
+  intro c hc
+  interval_cases c <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch3 : ∀ c < 10, allChk (351 + (10 * 3 + c)) 1 = true := by
+  intro c hc
+  interval_cases c <;> decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem ch4 : ∀ c < 10, allChk (351 + (10 * 4 + c)) 1 = true := by
+  intro c hc
+  interval_cases c <;> decide +kernel
+
 theorem cover (n : ℕ) (h1 : 350 < n) (h2 : n ≤ 400) : n ∈ exList ∨ chk n = true := by
-  by_cases c0 : n < 352
-  · exact allChk_spec _ _ chunk0 n (by omega) (by omega)
-  by_cases c1 : n < 353
-  · exact allChk_spec _ _ chunk1 n (by omega) (by omega)
-  by_cases c2 : n < 354
-  · exact allChk_spec _ _ chunk2 n (by omega) (by omega)
-  by_cases c3 : n < 355
-  · exact allChk_spec _ _ chunk3 n (by omega) (by omega)
-  by_cases c4 : n < 356
-  · exact allChk_spec _ _ chunk4 n (by omega) (by omega)
-  by_cases c5 : n < 357
-  · exact allChk_spec _ _ chunk5 n (by omega) (by omega)
-  by_cases c6 : n < 358
-  · exact allChk_spec _ _ chunk6 n (by omega) (by omega)
-  by_cases c7 : n < 359
-  · exact allChk_spec _ _ chunk7 n (by omega) (by omega)
-  by_cases c8 : n < 360
-  · exact allChk_spec _ _ chunk8 n (by omega) (by omega)
-  by_cases c9 : n < 361
-  · exact allChk_spec _ _ chunk9 n (by omega) (by omega)
-  by_cases c10 : n < 362
-  · exact allChk_spec _ _ chunk10 n (by omega) (by omega)
-  by_cases c11 : n < 363
-  · exact allChk_spec _ _ chunk11 n (by omega) (by omega)
-  by_cases c12 : n < 364
-  · exact allChk_spec _ _ chunk12 n (by omega) (by omega)
-  by_cases c13 : n < 365
-  · exact allChk_spec _ _ chunk13 n (by omega) (by omega)
-  by_cases c14 : n < 366
-  · exact allChk_spec _ _ chunk14 n (by omega) (by omega)
-  by_cases c15 : n < 367
-  · exact allChk_spec _ _ chunk15 n (by omega) (by omega)
-  by_cases c16 : n < 368
-  · exact allChk_spec _ _ chunk16 n (by omega) (by omega)
-  by_cases c17 : n < 369
-  · exact allChk_spec _ _ chunk17 n (by omega) (by omega)
-  by_cases c18 : n < 370
-  · exact allChk_spec _ _ chunk18 n (by omega) (by omega)
-  by_cases c19 : n < 371
-  · exact allChk_spec _ _ chunk19 n (by omega) (by omega)
-  by_cases c20 : n < 372
-  · exact allChk_spec _ _ chunk20 n (by omega) (by omega)
-  by_cases c21 : n < 373
-  · exact allChk_spec _ _ chunk21 n (by omega) (by omega)
-  by_cases c22 : n < 374
-  · exact allChk_spec _ _ chunk22 n (by omega) (by omega)
-  by_cases c23 : n < 375
-  · exact allChk_spec _ _ chunk23 n (by omega) (by omega)
-  by_cases c24 : n < 376
-  · exact allChk_spec _ _ chunk24 n (by omega) (by omega)
-  by_cases c25 : n < 377
-  · exact allChk_spec _ _ chunk25 n (by omega) (by omega)
-  by_cases c26 : n < 378
-  · exact allChk_spec _ _ chunk26 n (by omega) (by omega)
-  by_cases c27 : n < 379
-  · exact allChk_spec _ _ chunk27 n (by omega) (by omega)
-  by_cases c28 : n < 380
-  · exact allChk_spec _ _ chunk28 n (by omega) (by omega)
-  by_cases c29 : n < 381
-  · exact allChk_spec _ _ chunk29 n (by omega) (by omega)
-  by_cases c30 : n < 382
-  · exact allChk_spec _ _ chunk30 n (by omega) (by omega)
-  by_cases c31 : n < 383
-  · exact allChk_spec _ _ chunk31 n (by omega) (by omega)
-  by_cases c32 : n < 384
-  · exact allChk_spec _ _ chunk32 n (by omega) (by omega)
-  by_cases c33 : n < 385
-  · exact allChk_spec _ _ chunk33 n (by omega) (by omega)
-  by_cases c34 : n < 386
-  · exact allChk_spec _ _ chunk34 n (by omega) (by omega)
-  by_cases c35 : n < 387
-  · exact allChk_spec _ _ chunk35 n (by omega) (by omega)
-  by_cases c36 : n < 388
-  · exact allChk_spec _ _ chunk36 n (by omega) (by omega)
-  by_cases c37 : n < 389
-  · exact allChk_spec _ _ chunk37 n (by omega) (by omega)
-  by_cases c38 : n < 390
-  · exact allChk_spec _ _ chunk38 n (by omega) (by omega)
-  by_cases c39 : n < 391
-  · exact allChk_spec _ _ chunk39 n (by omega) (by omega)
-  by_cases c40 : n < 392
-  · exact allChk_spec _ _ chunk40 n (by omega) (by omega)
-  by_cases c41 : n < 393
-  · exact allChk_spec _ _ chunk41 n (by omega) (by omega)
-  by_cases c42 : n < 394
-  · exact allChk_spec _ _ chunk42 n (by omega) (by omega)
-  by_cases c43 : n < 395
-  · exact allChk_spec _ _ chunk43 n (by omega) (by omega)
-  by_cases c44 : n < 396
-  · exact allChk_spec _ _ chunk44 n (by omega) (by omega)
-  by_cases c45 : n < 397
-  · exact allChk_spec _ _ chunk45 n (by omega) (by omega)
-  by_cases c46 : n < 398
-  · exact allChk_spec _ _ chunk46 n (by omega) (by omega)
-  by_cases c47 : n < 399
-  · exact allChk_spec _ _ chunk47 n (by omega) (by omega)
-  by_cases c48 : n < 400
-  · exact allChk_spec _ _ chunk48 n (by omega) (by omega)
-  exact allChk_spec _ _ chunk49 n (by omega) (by omega)
+  have h : ∀ t < 5, ∀ c < 10, allChk (351 + (10 * t + c)) 1 = true := by
+    intro t ht
+    interval_cases t
+    exacts [ch0, ch1, ch2, ch3, ch4]
+  exact allChk_spec _ _ (h ((n - 351) / 10) (by omega) ((n - 351) % 10) (by omega)) n (by omega) (by omega)
 
 end OMA.A394957B5
 
